@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070707">
+<meta name="description" content="Делаю сайты для бизнеса: магазины, запись, бронирование. Пять работающих примеров на странице.">
+<title>WebCoding. Сайты для бизнеса</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{--bg:#070707;--tx:#f4f2ee;--mu:#8a8a85;--ln:#222;--ac:#e8ff5a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body.ld{overflow:hidden}
+a{color:inherit;text-decoration:none}
+.sf{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400}
+#ld{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;flex-direction:column;justify-content:space-between;padding:28px 5vw;transition:transform .8s cubic-bezier(.7,0,.2,1)}
+#ld.off{transform:translateY(-100%)}
+#ld small{color:var(--mu);letter-spacing:.2em;font-size:12px}
+#ld b{font-size:clamp(90px,24vw,300px);font-weight:600;line-height:.85;letter-spacing:-.05em}
+#ld b i{font-size:.3em;font-style:italic;font-family:'Instrument Serif',serif;font-weight:400;color:var(--mu)}
+.top{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;mix-blend-mode:difference;color:#fff;font-size:13px}
+.top b{font-size:18px;letter-spacing:-.02em}
+.top nav a{margin-left:24px;opacity:.8}
+.top nav a:hover{opacity:1}
+.clk{opacity:.7}
+@media(max-width:760px){.clk{display:none}.top nav a:not(:last-child){display:none}}
+.w{padding:0 5vw}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 5vw 60px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:60vw;height:60vw;right:-15vw;top:-10vw;background:radial-gradient(circle,#e8ff5a22,transparent 65%);filter:blur(10px)}
+.tg{color:var(--mu);font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:22px}
+h1{font-size:clamp(40px,8.4vw,128px);line-height:.98;letter-spacing:-.045em;font-weight:600;max-width:15ch}
+h1 .sf{letter-spacing:-.02em}
+.hero p{max-width:480px;color:var(--mu);font-size:18px;margin:28px 0 34px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--tx);color:#070707;padding:16px 28px;border-radius:99px;font-weight:600;font-size:15px;border:0;cursor:pointer;transition:.25s}
+.btn:hover{background:var(--ac);transform:translateY(-2px)}
+.btn.g{background:none;color:var(--tx);border:1px solid #333}
+.btn.g:hover{background:none;border-color:var(--tx)}
+.sc{position:absolute;right:5vw;bottom:60px;color:var(--mu);font-size:12px;letter-spacing:.2em;writing-mode:vertical-rl}
+.sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.sv div{padding:34px 5vw 34px 5vw;border-right:1px solid var(--ln)}
+.sv h3{font-size:20px;letter-spacing:-.02em;margin-bottom:8px}
+.sv p{color:var(--mu);font-size:15px}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:6vw;padding:110px 5vw}
+.ab h2{font-size:clamp(34px,5.5vw,76px);line-height:1;letter-spacing:-.04em;font-weight:600}
+.ab p{color:#b9b9b3;margin-bottom:18px;font-size:17px}
+.nm{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.nm b{font-size:clamp(30px,4vw,52px);letter-spacing:-.04em;display:block;line-height:1}
+.nm span{color:var(--mu);font-size:13px}
+@media(max-width:820px){.ab{grid-template-columns:1fr}}
+.wk{padding:60px 0 100px}
+.wh{display:flex;justify-content:space-between;align-items:flex-end;padding:0 5vw;margin-bottom:40px;gap:20px;flex-wrap:wrap}
+.wh h2{font-size:clamp(50px,11vw,170px);line-height:.9;letter-spacing:-.06em;font-weight:600}
+.wh small{color:var(--mu);display:block;letter-spacing:.18em;text-transform:uppercase;font-size:12px;margin-bottom:14px}
+.wh p{color:var(--mu);max-width:340px}
+.ct{display:flex;align-items:center;gap:14px;padding:0 5vw;margin-bottom:18px}
+.ct span{font-variant-numeric:tabular-nums;color:var(--mu)}
+.ct span b{color:var(--tx);font-weight:500}
+.ar{width:48px;height:48px;border-radius:50%;border:1px solid #333;background:none;color:var(--tx);font-size:18px;cursor:pointer;transition:.2s}
+.ar:hover{background:var(--tx);color:#070707}
+.tr{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 5vw 10px;scrollbar-width:none}
+.tr::-webkit-scrollbar{display:none}
+.cs{flex:0 0 min(1040px,90vw);scroll-snap-align:start;background:#101010;border:1px solid var(--ln);border-radius:24px;overflow:hidden;cursor:pointer;color:inherit;text-align:left;padding:0;font:inherit;transition:.3s}
+.cs:hover{border-color:#555;transform:translateY(-6px)}
+.bc{display:flex;gap:7px;align-items:center;padding:13px 18px;background:#161616;border-bottom:1px solid var(--ln)}.bc i{width:11px;height:11px;border-radius:50%;background:#333}.bc span{margin-left:14px;font-size:12px;color:var(--mu);background:#0c0c0c;padding:5px 16px;border-radius:99px;flex:1;max-width:340px}.th{aspect-ratio:16/10;overflow:hidden;position:relative;background:#222;pointer-events:none}
+.th iframe{width:1280px;height:800px;border:0;transform-origin:0 0;background:#fff}
+.ci{padding:22px 24px 26px;display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.ci small{color:var(--mu);font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+.ci h3{font-size:clamp(26px,3.4vw,40px);letter-spacing:-.03em;margin:4px 0}
+.ci p{color:var(--mu);font-size:14px}
+.ci i{flex:none;font-style:normal;border:1px solid #333;border-radius:99px;padding:9px 16px;font-size:13px;white-space:nowrap}
+.cs:hover .ci i{background:var(--ac);color:#070707;border-color:var(--ac)}
+.st{padding:80px 5vw;border-top:1px solid var(--ln)}
+.st>h2{font-size:clamp(50px,11vw,170px);line-height:.9;letter-spacing:-.06em;font-weight:600;margin-bottom:50px}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.sg div{padding:28px 24px 28px 0;border-top:1px solid var(--ln)}
+.sg b{color:var(--mu);font-weight:400;font-size:14px}
+.sg h3{font-size:24px;letter-spacing:-.03em;margin:30px 0 8px}
+.sg p{color:var(--mu);font-size:15px;max-width:280px}
+.cta{padding:110px 5vw;text-align:center;border-top:1px solid var(--ln)}
+.cta h2{font-size:clamp(38px,7vw,100px);line-height:1;letter-spacing:-.045em;font-weight:600;max-width:14ch;margin:0 auto 24px}
+.cta p{color:var(--mu);max-width:440px;margin:0 auto 34px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:28px 5vw 40px;border-top:1px solid var(--ln);color:var(--mu);font-size:13px}
+#md{position:fixed;inset:0;background:#070707f2;display:none;z-index:60;flex-direction:column;padding:max(14px,env(safe-area-inset-top,0px)) 14px max(14px,env(safe-area-inset-bottom,0px))}
+#md.on{display:flex}
+.bar{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.bar b{flex:1;font-size:15px;letter-spacing:-.02em;min-width:140px}
+.bar button,.bar a{background:#1a1a1a;color:var(--tx);border:1px solid #2a2a2a;border-radius:99px;padding:9px 16px;font:500 13px Inter;cursor:pointer}
+.bar button.on{background:var(--tx);color:#070707}
+.fr{flex:1;display:flex;justify-content:center;min-height:0}
+.fr iframe{width:100%;max-width:1400px;height:100%;border:0;border-radius:16px;background:#fff;transition:max-width .35s}
+.rv{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body class="ld">
+<div id="ld"><small>ЗАГРУЗКА</small><b><span id="pc">0</span><i>%</i></b><small>WEBCODING</small></div>
+
+<div class="top"><b><a href="#top">WebCoding</a></b><span class="clk">Москва: <b id="clk" style="font-size:13px">--:--</b> МСК</span><nav><a href="#about">Обо мне</a><a href="#work">Работы</a><a href="#steps">Как заказать</a><a href="https://t.me/webCoding1">Написать</a></nav></div>
+
+<header class="hero" id="top">
+<div class="tg">Сайты · Дизайн · Заявки</div>
+<h1>Делаю сайты для бизнеса. <span class="sf">С заявками</span> и красивым дизайном.</h1>
+<p>Магазины, запись к мастеру, бронирование, каталоги. Пишу с нуля, без шаблонов и конструкторов.</p>
+<div class="row"><a class="btn" href="#work">Смотреть работы →</a><a class="btn g" href="https://t.me/webCoding1">Написать в Telegram</a></div>
+<div class="sc">ЛИСТАЙТЕ</div>
+</header>
+
+<div class="sv">
+<div><h3>Сайт целиком</h3><p>Дизайн, тексты, формы, корзина и версия для телефона.</p></div>
+<div><h3>Своя стилистика под нишу</h3><p>Барбершоп, салон, магазин, аренда, туризм: у каждого свой характер.</p></div>
+<div><h3>Заявки и управление</h3><p>Заявки приходят в Telegram или CRM. Можно добавить админку.</p></div>
+</div>
+
+<section class="ab rv" id="about">
+<h2>Один человек.<br><span class="sf">Дизайн и код.</span></h2>
+<div><p>Делаю сайты и Telegram-решения для малого бизнеса: запись к мастеру, магазины, бронирование, каталоги.</p><p>Дизайн, тексты, код и запуск беру на себя. Менеджеров нет, вы пишете напрямую тому, кто делает ваш проект. Сначала думаю, что должен сделать посетитель, потом занимаюсь красотой. Каждый экран проверяю на телефоне.</p>
+<div class="nm"><div><b>5</b><span>сайтов в портфолио</span></div><div><b>1:1</b><span>общение напрямую</span></div><div><b>100%</b><span>адаптив</span></div></div></div>
+</section>
+
+<section class="wk" id="work">
+<div class="wh"><div><small>Избранные работы</small><h2>Работы.</h2></div><p>Пять сайтов в разных нишах и стилях. Нажмите на любой, чтобы открыть живой предпросмотр.</p></div>
+<div class="ct"><button class="ar" id="pv" aria-label="Назад">←</button><span><b id="ci">01</b> / 05</span><button class="ar" id="nx" aria-label="Вперёд">→</button></div>
+<div class="tr" id="tr"></div>
+</section>
+
+<section class="st" id="steps">
+<small class="tg" style="display:block">Четыре шага</small>
+<h2 class="rv">Как заказать.</h2>
+<div class="sg">
+<div class="rv"><b>01</b><h3>Пишете в Telegram</h3><p>Коротко опишите проект и пришлите сайты, которые нравятся.</p></div>
+<div class="rv"><b>02</b><h3>Обсуждаем</h3><p>Задаю вопросы, предлагаю решение, называю срок и цену.</p></div>
+<div class="rv"><b>03</b><h3>Смотрите черновик</h3><p>Показываю живую страницу по ссылке. Вносим правки.</p></div>
+<div class="rv"><b>04</b><h3>Запускаем</h3><p>Выкладываю сайт, подключаю домен и заявки, показываю, как пользоваться.</p></div>
+</div>
+</section>
+
+<section class="cta rv">
+<h2>Есть идея для сайта? <span class="sf">Напишите.</span></h2>
+<p>Отвечу, сколько это займёт и сколько будет стоить. Первый разговор ни к чему не обязывает.</p>
+<a class="btn" href="https://t.me/webCoding1">Написать в Telegram →</a>
+</section>
+<footer><span>© 2026 WebCoding</span><span>Сайты и Telegram-решения под ключ</span><a href="https://t.me/webCoding1">t.me/webCoding1</a></footer>
+
+<div id="md"><div class="bar"><b id="mt"></b><button data-w="1400" class="on">Компьютер</button><button data-w="820">Планшет</button><button data-w="390">Телефон</button><a id="nw" href="#">Открыть отдельно ↗</a><button id="cl">Закрыть ✕</button></div><div class="fr"><iframe id="if" title="Предпросмотр"></iframe></div></div>
+
+<script>
+var B='*{margin:0;box-sizing:border-box}html{scroll-behavior:smooth}body{-webkit-font-smoothing:antialiased}a{text-decoration:none;color:inherit}img{max-width:100%}';
+var F='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,500;1,500&family=Manrope:wght@400;600;800&family=Space+Mono:wght@400;700&family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap">';
+function D(t,css,body){return '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+t+'</title>'+F+'<style>'+B+css+'</style></head><body>'+body+(XC[t]?X(XC[t]):'')+'</body></html>'}
+
+var XC={
+'Iron & Oak':{a:'#c8a15a',bg:'#0e0e0e',fg:'#eee',cd:'#171717',ff:'Oswald,sans-serif',r:'0',l:'Записаться',bt:'#111',hd:'#0e0e0ee6',rv:[['Дмитрий','Лучший фейд в городе, хожу уже два года.'],['Сергей','Атмосфера как в кино, а королевское бритьё — отдельное удовольствие.'],['Алексей','Записался онлайн за минуту, ждать не пришлось.']],fq:[['Нужно ли записываться заранее?','Лучше записаться онлайн: вы сами выбираете мастера и удобное время.'],['Сколько длится стрижка?','От 60 минут вместе с мытьём головы и укладкой.'],['Можно ли оплатить картой?','Да, принимаем карты и СБП.']]},
+'Maison Lumière':{a:'#c58f86',bg:'#fbf5f1',fg:'#3b2a2a',cd:'#fff',ff:"'Playfair Display',serif",r:'22px',l:'Записаться',bt:'#fff',hd:'#fbf5f1ee',rv:[['Анна','Вышла с ощущением, что побывала в отпуске. Мастера — волшебницы.'],['Мария','Маникюр держится три недели, а сервис на высшем уровне.'],['Ольга','Наконец нашла «своего» колориста. Рекомендую всем подругам.']],fq:[['Как подготовиться к окрашиванию?','Приходите с чистой или слегка грязной головой, мастер всё подскажет на консультации.'],['Есть ли подарочные сертификаты?','Да, на любую сумму и на отдельные услуги.'],['Можно ли перенести запись?','Да, не позднее чем за 3 часа до визита.']]},
+'Nordhaus':{a:'#1f6fff',bg:'#f4f7fb',fg:'#12233a',cd:'#fff',ff:'Manrope,sans-serif',r:'18px',l:'Оставить заявку',bt:'#fff',hd:'#ffffffe6',rv:[['Игорь','Нашли квартиру за два дня, договор подписали в день просмотра.'],['Екатерина','Никаких скрытых комиссий, всё прозрачно. Фото совпадали с реальностью.'],['Павел','Удобно, что менеджер на связи в мессенджере в любое время.']],fq:[['Берёте ли вы комиссию?','Для арендаторов комиссии нет, вы платите только аренду и залог.'],['Можно ли с животными?','Да, у многих объектов стоит отметка «Pet friendly».'],['Как быстро можно заехать?','В день подписания договора, если квартира свободна.']]},
+'VOID Studio':{a:'#ff3b1f',bg:'#efede8',fg:'#111',cd:'#efede8',ff:"'Space Mono',monospace",r:'0',l:'Связаться',bt:'#fff',hd:'#efede8',rv:[['@kirill','Плотный хлопок, крой идеальный. Худи ношу каждый день.'],['@mira','Пришло за два дня, упаковка огонь. Уже заказала второе.'],['@dan','Размеры точные, возврат без проблем.']],fq:[['Как быстро доставка?','По России от 2 до 5 дней, бесплатно от 7 000 ₽.'],['Можно вернуть вещь?','Да, в течение 14 дней, если сохранены бирки.'],['Будут ли рестоки?','Лимитированные дропы не повторяем, следите за новыми в Telegram.']]},
+'Wanderly':{a:'#ff6b4a',bg:'#fffaf3',fg:'#0b2a3a',cd:'#fff',ff:'Poppins,sans-serif',r:'28px',l:'Подобрать тур',bt:'#fff',hd:'',rv:[['Семья Ивановых','Мальдивы прошли без единой проблемы. Менеджер подобрал отель под наш бюджет.'],['Алина','Визу оформили за 3 дня, трансфер встретил в аэропорту.'],['Роман','Горящий тур в Турцию сэкономил нам почти 30 000 ₽.']],fq:[['Помогаете с визой?','Да, оформляем визы и страховку, проверяем документы.'],['Можно ли купить в рассрочку?','Да, рассрочка до 12 месяцев без переплаты.'],['Что если тур сорвётся?','Вернём деньги или предложим равноценную замену.']]}
+};
+function X(o){var rv=o.rv.map(function(r){return '<div class="xr"><div class="xs">★★★★★</div><p>«'+r[1]+'»</p><b>'+r[0]+'</b></div>'}).join(''),fq=o.fq.map(function(q){return '<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join('');
+var br='1px solid '+o.fg+'26';
+var css='.rvx{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.inx{opacity:1;transform:none}'+(o.hd?'header{position:sticky!important;top:0;z-index:30;background:'+o.hd+'!important;backdrop-filter:blur(14px)}':'')+'.xx{padding:90px 6vw;background:'+o.bg+';color:'+o.fg+'}.xx h2{font-family:'+o.ff+';font-size:clamp(28px,4vw,44px);margin-bottom:28px;font-weight:600}.xg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.xr{background:'+o.cd+';border:'+br+';border-radius:'+o.r+';padding:26px}.xs{color:'+o.a+';letter-spacing:3px;margin-bottom:10px}.xr p{margin-bottom:14px;line-height:1.6}.xr b{opacity:.7;font-size:14px}.xq{max-width:760px}details{border-bottom:'+br+'}summary{cursor:pointer;padding:20px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between}summary:after{content:"+";color:'+o.a+';font-size:22px}details[open] summary:after{content:"–"}details p{padding-bottom:20px;opacity:.75;max-width:600px}.xf{position:fixed;right:22px;bottom:22px;z-index:40;background:'+o.a+';color:'+o.bt+';padding:16px 28px;border-radius:'+(o.r=='0'?'0':'99px')+';font:600 15px '+o.ff+';box-shadow:0 12px 34px '+o.a+'66;animation:xp 2.4s infinite}@keyframes xp{50%{transform:translateY(-4px)}}.xm{position:fixed;inset:0;z-index:50;background:#000a;display:none;align-items:center;justify-content:center;padding:20px}.xm:target{display:flex}.xb{position:absolute;inset:0}#xo{position:relative;background:'+o.bg+';color:'+o.fg+';border-radius:'+o.r+';border:'+br+';padding:30px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px;font-family:'+o.ff+'}#xo b{font-size:22px}#xo input{padding:14px;border:'+br+';border-radius:'+(o.r=='0'?'0':'12px')+';background:'+o.cd+';color:'+o.fg+';font:inherit}#xo button,#xo a.x2{background:'+o.a+';color:'+o.bt+';border:0;padding:15px;border-radius:'+(o.r=='0'?'0':'12px')+';font:600 15px '+o.ff+';cursor:pointer;text-align:center}#xo small{opacity:.55;font-size:12px}';
+var fn=function(){var f=document.querySelector('.ft'),x=document.getElementById('xx');if(f&&x)f.parentNode.insertBefore(x,f);var els=document.querySelectorAll('section,.g>*,.cs>*,.tm>*,.pr>div,.xr,.st>*');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('inx');io.unobserve(e.target)}})},{threshold:.08});[].forEach.call(els,function(e){e.classList.add('rvx');io.observe(e)});var o=document.getElementById('xo');o.onsubmit=function(ev){ev.preventDefault();o.innerHTML='<b>Спасибо! ✓</b><p>Мы свяжемся с вами в ближайшее время.</p><a class="x2" href="#">Закрыть</a>'}};
+return '<style>'+css+'</style><section class="xx" id="xx"><h2>Отзывы клиентов</h2><div class="xg">'+rv+'</div><h2 style="margin-top:70px">Частые вопросы</h2><div class="xq">'+fq+'</div></section><a class="xf" href="#xm">'+o.l+'</a><div class="xm" id="xm"><a class="xb" href="#"></a><form id="xo"><b>'+o.l+'</b><input placeholder="Ваше имя" required><input placeholder="Телефон" type="tel" required><button>Отправить заявку</button><small>Демо-форма: заявка приходит владельцу в Telegram</small></form></div><script>('+fn.toString()+')()<\/script>'}
+var S=[
+{id:'barbershop',n:'IRON & OAK',t:'Барбершоп',d:'Тёмный, мужской стиль, онлайн-запись',h:function(){return D('Iron & Oak',
+"body{background:#0e0e0e;color:#eee;font-family:Inter,sans-serif;line-height:1.6}h1,h2,h3,.o{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em}.g{color:#c8a15a}header{display:flex;justify-content:space-between;align-items:center;padding:22px 6vw;border-bottom:1px solid #222}header nav a{margin-left:24px;font-size:13px;color:#aaa}.hero{min-height:78vh;display:flex;flex-direction:column;justify-content:center;padding:0 6vw;background:radial-gradient(circle at 80% 30%,#3a2d17 0,#0e0e0e 55%)}.hero h1{font-size:clamp(44px,9vw,120px);line-height:.95}.hero p{max-width:460px;color:#aaa;margin:20px 0 30px}.b{display:inline-block;background:#c8a15a;color:#111;padding:16px 34px;font-family:Oswald;letter-spacing:.1em;text-transform:uppercase;font-size:14px}.sec{padding:80px 6vw}.sec h2{font-size:40px;margin-bottom:34px}.pr{max-width:760px}.pr div{display:flex;justify-content:space-between;border-bottom:1px dashed #333;padding:18px 0;font-size:18px}.pr small{display:block;color:#777;font-size:13px}.tm{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}.tm div{background:#171717;padding:26px;border-top:3px solid #c8a15a}.tm i{display:block;height:150px;background:linear-gradient(135deg,#2a2a2a,#111);margin-bottom:16px}.ft{background:#c8a15a;color:#111;padding:44px 6vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}",
+'<header><b class="o g" style="font-size:22px">Iron &amp; Oak</b><nav><a href="#s">Услуги</a><a href="#m">Мастера</a><a href="#c">Контакты</a></nav></header><section class="hero"><span class="o g">Barbershop · с 2016</span><h1>Стрижка.<br>Борода.<br><span class="g">Характер.</span></h1><p>Классические и современные мужские стрижки, королевское бритьё и уход за бородой.</p><div><a class="b" href="#c">Записаться онлайн</a></div></section><section class="sec" id="s"><h2>Услуги <span class="g">и цены</span></h2><div class="pr"><div><span>Мужская стрижка<small>60 мин · мытьё и укладка</small></span><b class="g">900 ₽</b></div><div><span>Стрижка + борода<small>90 мин · комплекс</small></span><b class="g">1 500 ₽</b></div><div><span>Королевское бритьё<small>горячее полотенце, опасная бритва</small></span><b class="g">1 100 ₽</b></div><div><span>Отец + сын<small>две стрижки подряд</small></span><b class="g">1 400 ₽</b></div></div></section><section class="sec" id="m" style="background:#121212"><h2>Наши <span class="g">мастера</span></h2><div class="tm"><div><i></i><h3>Артём</h3>Топ-барбер · 8 лет</div><div><i></i><h3>Макс</h3>Фейды и текстуры</div><div><i></i><h3>Илья</h3>Борода и бритьё</div></div></section><div class="ft" id="c"><div><h3 class="o">Адрес</h3>ул. Центральная, 12<br>Ежедневно 10:00–21:00</div><div><h3 class="o">Запись</h3>+7 (900) 000-00-00</div></div>')}},
+
+{id:'salon',n:'Maison Lumière',t:'Салон красоты',d:'Нежный премиум, пудровая палитра',h:function(){return D('Maison Lumière',
+"body{background:#fbf5f1;color:#3b2a2a;font-family:Manrope,sans-serif;line-height:1.7}h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}header{text-align:center;padding:28px 0 10px}header b{font:500 28px 'Playfair Display';letter-spacing:.2em}nav{text-align:center;padding:12px;font-size:13px;letter-spacing:.15em;text-transform:uppercase}nav a{margin:0 14px;color:#8a6e6a}.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:50px 7vw}.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.05}.hero h1 i{color:#c58f86}.hero p{margin:20px 0 28px;color:#7b6360}.b{display:inline-block;background:#3b2a2a;color:#fbf5f1;padding:15px 34px;border-radius:99px;font-size:14px}.ph{height:440px;border-radius:220px 220px 20px 20px;background:linear-gradient(160deg,#f3cfc6,#d9a89d 60%,#c8a27a)}.sec{padding:70px 7vw;text-align:center}.sec h2{font-size:38px;margin-bottom:34px}.cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}.cs div{background:#fff;border-radius:22px;padding:30px 20px;box-shadow:0 10px 30px #c5a09a22}.cs i{display:block;font-style:normal;font-size:30px;margin-bottom:10px}.cs b{color:#c58f86;display:block;margin-top:8px}.q{background:#f1e0d9;padding:60px 7vw;text-align:center;font:italic 500 26px 'Playfair Display'}.ft{text-align:center;padding:40px;color:#8a6e6a;font-size:14px}@media(max-width:720px){.hero{grid-template-columns:1fr}.ph{height:300px}}",
+'<header><b>MAISON LUMIÈRE</b></header><nav><a href="#s">Услуги</a><a href="#s">Мастера</a><a href="#f">Контакты</a></nav><section class="hero"><div><h1>Красота, которая <i>вам к лицу</i></h1><p>Окрашивание, маникюр, брови и уход за кожей в атмосфере спокойствия. Каждое 5-е посещение — подарок.</p><a class="b" href="#f">Записаться</a></div><div class="ph"></div></section><section class="sec" id="s"><h2>Наши услуги</h2><div class="cs"><div><i>✂️</i>Волосы<b>от 2 500 ₽</b></div><div><i>💅</i>Маникюр<b>от 1 800 ₽</b></div><div><i>👁️</i>Брови и ресницы<b>от 1 500 ₽</b></div><div><i>✨</i>Косметология<b>от 3 000 ₽</b></div></div></section><div class="q">«Лучший салон в городе — вышла с ощущением, что побывала в отпуске»<br><small style="font:14px Manrope">— Анна, постоянный клиент · ★ 4.9</small></div><div class="ft" id="f">Москва, ул. Тверская, 8 · Пн–Вс 9:00–21:00 · +7 (900) 000-00-00</div>')}},
+
+{id:'rent',n:'Nordhaus',t:'Аренда квартир',d:'Чистый каталог с поиском и ценами',h:function(){var c=[['Студия у парка','32 м² · 1 этаж','55 000 ₽','#6aa6ff,#a8d1ff'],['2-к квартира, центр','58 м² · 7 этаж','92 000 ₽','#7ed6b1,#bdf0d9'],['Лофт с террасой','74 м² · 12 этаж','128 000 ₽','#ffb77a,#ffdcb8'],['1-к у метро','40 м² · 4 этаж','68 000 ₽','#b49cff,#dcd2ff']].map(function(x){return '<div class="c"><i style="background:linear-gradient(135deg,'+x[3]+')"></i><div><h3>'+x[0]+'</h3><p>'+x[1]+'</p><b>'+x[2]+'<small>/мес</small></b></div></div>'}).join('');
+return D('Nordhaus',
+"body{background:#f4f7fb;color:#12233a;font-family:Manrope,sans-serif}header{display:flex;justify-content:space-between;align-items:center;padding:20px 6vw;background:#fff}header b{font-size:22px;font-weight:800;color:#1f6fff}header a{margin-left:22px;font-size:14px;color:#5b6b82}.hero{padding:70px 6vw 100px;background:linear-gradient(180deg,#e6efff,#f4f7fb)}.hero h1{font-size:clamp(34px,5.5vw,64px);font-weight:800;max-width:720px;line-height:1.1}.hero p{color:#5b6b82;margin:14px 0 30px;font-size:18px}.f{display:flex;gap:10px;background:#fff;padding:12px;border-radius:18px;box-shadow:0 20px 50px #1f6fff22;max-width:820px;flex-wrap:wrap}.f span{flex:1;min-width:120px;padding:12px 16px;background:#f4f7fb;border-radius:12px;font-size:14px;color:#5b6b82}.f a{background:#1f6fff;color:#fff;padding:14px 28px;border-radius:12px;font-weight:600}.sec{padding:0 6vw 70px;margin-top:-40px}.sec h2{font-size:30px;margin:0 0 24px;padding-top:40px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}.c{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px #12233a12}.c i{display:block;height:170px}.c div div{padding:18px}.c p{color:#5b6b82;font-size:14px;margin:4px 0 10px}.c b{color:#1f6fff;font-size:20px}.c small{color:#8b99ad;font-weight:400}.ft{background:#12233a;color:#cfd9e8;padding:44px 6vw;font-size:14px}",
+'<header><b>Nordhaus</b><nav><a href="#">Квартиры</a><a href="#">Владельцам</a><a href="#">Контакты</a></nav></header><section class="hero"><h1>Найдите квартиру без комиссий и сюрпризов</h1><p>Проверенные объекты, реальные фото, договор в день просмотра.</p><div class="f"><span>📍 Район</span><span>🛏 Комнат</span><span>💰 Бюджет</span><a href="#c">Найти</a></div></section><section class="sec"><h2>Свежие предложения</h2><div class="g" id="c">'+c+'</div></section><div class="ft">Nordhaus · Санкт-Петербург, Невский пр., 30 · Пн–Сб 9:00–20:00 · +7 (900) 000-00-00</div>')}},
+
+{id:'fashion',n:'VOID Studio',t:'Магазин одежды',d:'Брутальный минимализм, каталог товаров',h:function(){var p=[['Boxy Hoodie','5 900 ₽','#d9d9d4'],['Cargo Pants','6 400 ₽','#1a1a1a'],['Oversize Tee','2 900 ₽','#c8c8c0'],['Track Jacket','8 200 ₽','#e5e1d8']].map(function(x,i){return '<a class="p" href="#"><i style="background:'+x[2]+'">'+(i==0?'<em>NEW</em>':'')+'</i><div><span>'+x[0]+'</span><b>'+x[1]+'</b></div></a>'}).join('');
+return D('VOID Studio',
+"body{background:#efede8;color:#111;font-family:'Space Mono',monospace;font-size:14px}header{display:flex;justify-content:space-between;padding:18px 4vw;border-bottom:2px solid #111;text-transform:uppercase;font-weight:700}header nav a{margin-left:20px}.hero{display:grid;grid-template-columns:1.2fr 1fr;border-bottom:2px solid #111}.hero div:first-child{padding:6vw 4vw;border-right:2px solid #111}.hero h1{font:700 clamp(54px,12vw,170px)/.85 'Space Mono';letter-spacing:-.06em}.hero p{margin:30px 0;max-width:380px}.b{display:inline-block;background:#111;color:#efede8;padding:16px 28px;text-transform:uppercase;font-weight:700}.ph{background:repeating-linear-gradient(45deg,#d4d1c9 0 14px,#c9c6bd 14px 28px);min-height:340px}.mq{background:#111;color:#efede8;padding:12px;text-transform:uppercase;white-space:nowrap;overflow:hidden;font-weight:700}.sec{padding:50px 4vw}.sec h2{font-size:28px;text-transform:uppercase;margin-bottom:24px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;border:2px solid #111}.p{border:1px solid #111;display:block;background:#efede8}.p i{display:block;height:270px;position:relative}.p em{position:absolute;top:10px;left:10px;background:#ff3b1f;color:#fff;font-style:normal;padding:3px 8px;font-size:11px}.p div{display:flex;justify-content:space-between;padding:14px}.p:hover{background:#111;color:#efede8}.ft{padding:30px 4vw;border-top:2px solid #111;text-transform:uppercase;font-size:12px}@media(max-width:720px){.hero{grid-template-columns:1fr}}",
+'<header><span>VOID®</span><nav><a href="#">Каталог</a><a href="#">Лукбук</a><a href="#">Корзина (0)</a></nav></header><section class="hero"><div><h1>VOID<br>SS/27</h1><p>Лимитированные дропы. Плотный хлопок. Крой без лишнего. Бесплатная доставка от 7 000 ₽.</p><a class="b" href="#c">В каталог →</a></div><div class="ph"></div></section><div class="mq">New drop · Free shipping · Limited · New drop · Free shipping · Limited · New drop · Free shipping</div><section class="sec" id="c"><h2>Новинки</h2><div class="g">'+p+'</div></section><div class="ft">VOID Studio · Москва, Никольская ул., 5 · 12:00–22:00 · Доставка по России</div>')}},
+
+{id:'travel',n:'Wanderly',t:'Турагентство',d:'Яркий, воздушный, с подборкой туров',h:function(){var t=[['Мальдивы','9 ночей · всё включено','от 189 000 ₽','#00c2c7,#0077b6'],['Турция, Анталья','7 ночей · UAI','от 74 000 ₽','#ff9a5a,#ff5e7e'],['Бали','10 ночей · завтраки','от 112 000 ₽','#7be495,#119da4'],['Дубай','6 ночей · 5★','от 96 000 ₽','#ffd166,#ef8354']].map(function(x){return '<div class="c" style="background:linear-gradient(160deg,'+x[3]+')"><span>🔥 Горящий</span><div><h3>'+x[0]+'</h3><p>'+x[1]+'</p><b>'+x[2]+'</b></div></div>'}).join('');
+return D('Wanderly',
+"body{background:#fffaf3;color:#0b2a3a;font-family:Poppins,sans-serif}header{display:flex;justify-content:space-between;align-items:center;padding:20px 6vw;position:absolute;width:100%;z-index:2;color:#fff}header b{font-size:22px}header a{margin-left:22px;font-size:14px}.hero{min-height:88vh;padding:150px 6vw 80px;background:linear-gradient(180deg,#0b2a3acc,#0b2a3a55 50%,#fffaf3),linear-gradient(120deg,#00b4d8,#ff8a5b);color:#fff;border-radius:0 0 50px 50px;display:flex;flex-direction:column;justify-content:center}.hero h1{font-size:clamp(38px,7vw,88px);line-height:1.02;font-weight:700;max-width:800px}.hero p{max-width:480px;margin:18px 0 30px;font-size:18px}.b{display:inline-block;background:#ff6b4a;color:#fff;padding:16px 34px;border-radius:99px;font-weight:600;align-self:flex-start;box-shadow:0 14px 30px #ff6b4a55}.st{display:flex;gap:40px;padding:30px 6vw;flex-wrap:wrap}.st b{font-size:28px;color:#ff6b4a;display:block}.sec{padding:30px 6vw 70px}.sec h2{font-size:34px;margin-bottom:26px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.c{height:340px;border-radius:28px;padding:20px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;transition:.25s}.c:hover{transform:scale(1.03)}.c span{align-self:flex-start;background:#ffffff33;padding:5px 12px;border-radius:99px;font-size:12px}.c h3{font-size:24px}.c p{opacity:.9;font-size:14px}.c b{font-size:20px;display:block;margin-top:8px}.ft{background:#0b2a3a;color:#cde;padding:40px 6vw;font-size:14px}",
+'<header><b>✈ Wanderly</b><nav><a href="#">Туры</a><a href="#">Визы</a><a href="#">Контакты</a></nav></header><section class="hero"><h1>Ваш отпуск мечты — без хлопот</h1><p>Подберём тур под бюджет за 15 минут. Визы, страховка и трансфер включены в сопровождение.</p><a class="b" href="#c">Подобрать тур</a></section><div class="st"><div><b>12 лет</b>на рынке</div><div><b>8 400+</b>довольных туристов</div><div><b>4.9 ★</b>рейтинг агентства</div></div><section class="sec" id="c"><h2>Популярные направления</h2><div class="g">'+t+'</div></section><div class="ft">Wanderly · Казань, ул. Баумана, 20 · Пн–Сб 10:00–19:00 · +7 (900) 000-00-00</div>')}}
+];
+
+var tr=document.getElementById('tr'),md=document.getElementById('md'),ifr=document.getElementById('if'),cur=null,ths=[];
+S.forEach(function(s,i){
+ var b=document.createElement('button');b.className='cs';
+ b.innerHTML='<div class="bc"><i></i><i></i><i></i><span>https://'+s.id+'.demo</span></div><div class="th"><iframe tabindex="-1" loading="lazy" title="'+s.n+'"></iframe></div><div class="ci"><div><small>0'+(i+1)+' · '+s.t+'</small><h3>'+s.n+'</h3><p>'+s.d+'</p></div><i>Открыть →</i></div>';
+ var f=b.querySelector('iframe');f.srcdoc=s.h();ths.push(f);
+ b.onclick=function(){open_(s)};tr.appendChild(b);
+});
+function sc(){ths.forEach(function(f){f.style.transform='scale('+(f.parentNode.clientWidth/1280)+')'})}
+sc();addEventListener('resize',sc);
+function step(d){var c=tr.firstChild;tr.scrollBy({left:d*(c.offsetWidth+20),behavior:'smooth'})}
+document.getElementById('pv').onclick=function(){step(-1)};
+document.getElementById('nx').onclick=function(){step(1)};
+tr.addEventListener('scroll',function(){var i=Math.round(tr.scrollLeft/(tr.firstChild.offsetWidth+20))+1;document.getElementById('ci').textContent='0'+Math.min(5,Math.max(1,i))});
+function open_(s){cur=s;document.getElementById('mt').textContent=s.n+' — '+s.t;ifr.srcdoc=s.h();ifr.style.maxWidth='1400px';[].forEach.call(md.querySelectorAll('[data-w]'),function(x,j){x.classList.toggle('on',j==0)});md.classList.add('on');document.body.style.overflow='hidden';try{location.hash=s.id}catch(e){}}
+function close_(){md.classList.remove('on');ifr.srcdoc='';document.body.style.overflow='';try{history.replaceState(null,'',location.pathname)}catch(e){}}
+document.getElementById('cl').onclick=close_;
+[].forEach.call(md.querySelectorAll('[data-w]'),function(b){b.onclick=function(){ifr.style.maxWidth=b.dataset.w+'px';[].forEach.call(md.querySelectorAll('[data-w]'),function(x){x.classList.toggle('on',x===b)})}});
+document.getElementById('nw').onclick=function(e){e.preventDefault();if(!cur)return;var w=window.open('','_blank');if(w){w.document.open();w.document.write(cur.h());w.document.close()}};
+addEventListener('keydown',function(e){if(e.key==='Escape')close_()});
+function tick(){try{document.getElementById('clk').textContent=new Date().toLocaleTimeString('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit'})}catch(e){}}
+tick();setInterval(tick,20000);
+var p=0,pc=document.getElementById('pc'),iv=setInterval(function(){p+=Math.ceil(Math.random()*9);if(p>=100){p=100;clearInterval(iv);setTimeout(function(){document.getElementById('ld').classList.add('off');document.body.classList.remove('ld');var h=location.hash.slice(1);S.forEach(function(s){if(s.id===h)open_(s)})},250)}pc.textContent=p},60);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+[].forEach.call(document.querySelectorAll('.rv'),function(x,i){x.style.transitionDelay=(i%4)*80+'ms';io.observe(x)});
+</script>
+</body>
+</html>
